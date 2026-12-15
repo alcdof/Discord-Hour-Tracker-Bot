@@ -34,8 +34,14 @@ def register_commands(tree, guild_id):
             limit=value,
             check=check
         )
-
-        await interaction.followup.send(
-            f"{len(deleted)} deleted messages.",
-            ephemeral=True
-        )
+        
+        if value < 0:
+                await interaction.followup.send( 
+                    f"Error! You've put an invalid number of messages.",            
+                    ephemeral=True  
+                )
+        else:
+            await interaction.followup.send(   
+                f"{len(deleted)} deleted messages.",
+                ephemeral=True
+            )
